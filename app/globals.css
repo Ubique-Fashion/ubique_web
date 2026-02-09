@@ -1,26 +1,133 @@
-@import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+html,
+body,
+button,
+input,
+textarea {
+  font-family: var(--font-poppins), -apple-system, BlinkMacSystemFont,
+    sans-serif;
 }
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(180deg, #f7f7fa 0%, #ececf3 100%);
+  color: #111;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Design tokens */
+:root {
+  --ubique: #7b61ff;
+  --ubique-soft: #a594ff;
+  --card: rgba(255, 255, 255, 0.75);
+  --text-soft: #6f6f7a;
+}
+
+/* iPhone frame feel */
+.phone {
+  max-width: 420px;
+  margin: 40px auto;
+  padding: 26px 20px 34px;
+}
+
+/* Header */
+.header {
+  margin-bottom: 26px;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--text-soft);
+}
+
+/* Main card */
+.main-card {
+  background: var(--card);
+  backdrop-filter: blur(14px);
+  border-radius: 26px;
+  padding: 26px 20px 22px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  text-align: center;
+}
+
+/* Upload area */
+.upload-box {
+  border: 2px dashed #d7d7e4;
+  border-radius: 18px;
+  padding: 34px 18px;
+  margin-top: 16px;
+  background: #fafafe;
+  transition: 0.25s ease;
+}
+
+.upload-box:hover {
+  border-color: var(--ubique);
+  background: #f5f4ff;
+}
+
+/* Upload icon circle */
+.upload-circle {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--ubique), var(--ubique-soft));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 26px;
+  box-shadow: 0 8px 20px rgba(123, 97, 255, 0.35);
+}
+
+/* Button */
+.analyze-btn {
+  margin-top: 18px;
+  width: 100%;
+  padding: 16px;
+  border-radius: 16px;
+  border: none;
+  background: linear-gradient(135deg, var(--ubique), #6b4dff);
+  color: white;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.2s ease;
+  box-shadow: 0 10px 25px rgba(123, 97, 255, 0.35);
+}
+
+.analyze-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(123, 97, 255, 0.45);
+}
+
+/* Helper text */
+.helper {
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+/* Chat preview bubble */
+.bubble {
+  margin-top: 22px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: white;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.5;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
 }
